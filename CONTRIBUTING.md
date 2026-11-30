@@ -1,90 +1,89 @@
-\# Guide de contribution : Gestion-notes
+# Guide de contribution — Gestion-notes
 
+## 1. Organisation des branches
 
+- `main` : branche stable contenant les versions validées.
+- `develop` : branche centrale d'intégration.
+- `feature/nom-tache` : développement d'une fonctionnalité ou réalisation d'une tâche.
+- `hotfix/nom-correction` : correction urgente d'une version stable.
 
-\## 1. Organisation des branches
+## 2. Conventions de travail
 
+- Ne jamais travailler directement sur `main` ou `develop`.
+- Créer une branche personnelle à partir de `develop`.
+- Effectuer des commits réguliers et atomiques.
+- Utiliser des noms de branches explicites.
+- Ouvrir une Pull Request vers `develop`.
+- Faire relire son travail par un autre membre.
+- Supprimer les branches temporaires après leur fusion.
 
+## 3. Convention des commits
 
-\- `main` : branche stable contenant les versions validées du projet.
+Utiliser le format Conventional Commits :
 
-\- `develop` : branche centrale d'intégration des fonctionnalités.
+`type(scope): description`
 
-\- `feature/\*` : branches dédiées au développement des nouvelles fonctionnalités.
+Exemples :
+- `feat(notes): ajoute le calcul de moyenne`
+- `fix(export): corrige le format CSV`
+- `docs: met à jour le guide`
+- `test(classement): ajoute un test`
+- `refactor(notes): simplifie le calcul`
+- `chore: met à jour les dépendances`
+- `ci: ajoute les tests automatiques`
 
-\- `hotfix/\*` : branches dédiées à la correction urgente d'une version stable.
+## 4. Workflow de contribution
 
+1. Se positionner sur `develop`.
+2. Récupérer les dernières modifications avec `git pull`.
+3. Créer une branche personnelle.
+4. Effectuer les modifications.
+5. Tester le travail.
+6. Créer des commits explicites.
+7. Pousser la branche sur GitHub.
+8. Ouvrir une Pull Request vers `develop`.
+9. Demander une revue.
+10. Fusionner après validation.
 
+## 5. Utilisation des hooks Git partagés
 
-\## 2. Règles de travail
+Les hooks permettent de contrôler automatiquement les commits.
 
+Après récupération du dépôt, chaque membre doit activer les hooks avec :
 
+```bash
+git config core.hooksPath .githooks
+```
 
-\- Ne jamais travailler directement sur `main`.
+Vérifier leur activation :
 
-\- Ne jamais travailler directement sur `develop`.
+```bash
+git config --get core.hooksPath
+```
 
-\- Créer une branche de fonctionnalité depuis `develop`.
+Le résultat attendu est :
 
-\- Faire des commits réguliers et explicites.
+`.githooks`
 
-\- Soumettre une Pull Request vers `develop`.
+Deux contrôles sont prévus :
 
-\- Demander une revue de code avant la fusion.
+- `commit-msg` : vérifie le format Conventional Commits.
+- `pre-commit` : bloque les fichiers `.env`, les clés privées et les fichiers dépassant 5 Mo.
 
-\- Supprimer les branches de fonctionnalité après leur fusion, si elles ne sont plus utiles.
+Pour tester les hooks, chaque membre doit effectuer un commit valide et vérifier qu'un commit non conforme est refusé.
 
+Si les hooks ne fonctionnent pas, vérifier que le dossier `.githooks` est présent et que les scripts sont exécutables.
 
+## 6. Pull Requests
 
-\## 3. Workflow Git
+Chaque Pull Request doit :
 
+- Avoir un titre explicite.
+- Décrire les modifications effectuées.
+- Associer une Issue lorsque cela est pertinent.
+- Présenter les tests réalisés.
+- Être relue et approuvée avant fusion.
 
+## 7. Version stable
 
-1\. Se positionner sur `develop`.
-
-2\. Mettre à jour `develop`.
-
-3\. Créer une branche `feature/nom-fonctionnalite`.
-
-4\. Réaliser les modifications.
-
-5\. Commiter les modifications.
-
-6\. Pousser la branche sur GitHub.
-
-7\. Créer une Pull Request vers `develop`.
-
-8\. Faire examiner et valider la Pull Request.
-
-9\. Fusionner la Pull Request.
-
-
-
-\## 4. Convention des commits
-
-
-
-Utiliser les préfixes suivants :
-
-
-
-\- `feat:` ajout d'une fonctionnalité.
-
-\- `fix:` correction d'un bug.
-
-\- `docs:` documentation.
-
-\- `test:` ajout ou modification de tests.
-
-\- `refactor:` amélioration du code sans changer son comportement.
-
-\- `chore:` tâches de maintenance.
-
-
-
-\## 5. Version stable
-
-
-
-La branche `main` ne reçoit que les versions finalisées et validées du projet, à travers une Pull Request depuis `develop` lors d'une release.
-
+La branche `main` contient uniquement les versions stables et validées du projet. Les nouvelles versions sont intégrées depuis `develop` après validation.
